@@ -20,7 +20,7 @@ import { TicketBoard } from './components/TicketBoard';
 import { TenantList } from './components/TenantList';
 import { SettingsModal } from './components/SettingsModal';
 
-import { Property, Room, MeterReading, Invoice, MaintenanceTicket } from './types/property';
+import { Property, Room, Tenant, MeterReading, Invoice, MaintenanceTicket } from './types/property';
 import { X, FilePlus } from 'lucide-react';
 
 export default function App() {
@@ -35,8 +35,20 @@ export default function App() {
 
   // State Stores initialized with mock data
   const [rooms] = useState<Room[]>(mockRooms);
-  const [tenants] = useState(mockTenants);
+  const [tenants, setTenants] = useState<Tenant[]>(mockTenants);
   const [contracts] = useState(mockContracts);
+
+  const handleAddTenant = (newTenant: Tenant) => {
+    setTenants((prev) => [newTenant, ...prev]);
+  };
+
+  const handleUpdateTenant = (updatedTenant: Tenant) => {
+    setTenants((prev) => prev.map((t) => (t.id === updatedTenant.id ? updatedTenant : t)));
+  };
+
+  const handleDeleteTenant = (tenantId: string) => {
+    setTenants((prev) => prev.filter((t) => t.id !== tenantId));
+  };
   const [readings, setReadings] = useState<MeterReading[]>(mockMeterReadings);
   const [invoices, setInvoices] = useState<Invoice[]>(mockInvoices);
   const [tickets, setTickets] = useState<MaintenanceTicket[]>(mockMaintenanceTickets);
@@ -195,7 +207,14 @@ export default function App() {
           )}
 
           {activeTab === 'tenants' && (
-            <TenantList tenants={tenants} contracts={contracts} />
+            <TenantList
+              tenants={tenants}
+              contracts={contracts}
+              rooms={rooms}
+              onAddTenant={handleAddTenant}
+              onUpdateTenant={handleUpdateTenant}
+              onDeleteTenant={handleDeleteTenant}
+            />
           )}
         </main>
       </div>
