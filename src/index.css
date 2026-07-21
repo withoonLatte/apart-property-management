@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-steel: #81A6C6;
+  --color-skysoft: #AACDDC;
+  --color-cream: #F3E3D0;
+  --color-sand: #D2C4B4;
+}
+
+body {
+  background-color: #F7FAFC;
+  color: #1E293B;
+}
+
+/* Custom Card & Glassmorphism Styles using User Theme Colors */
+.bg-theme-cream {
+  background-color: #F3E3D0;
+}
+
+.bg-theme-sand {
+  background-color: #D2C4B4;
+}
+
+.bg-theme-sky {
+  background-color: #AACDDC;
+}
+
+.bg-theme-steel {
+  background-color: #81A6C6;
+}
+
+.border-theme-sand {
+  border-color: #D2C4B4;
+}
+
+.border-theme-sky {
+  border-color: #AACDDC;
+}
+
+.border-theme-steel {
+  border-color: #81A6C6;
+}
+
+.text-theme-steel {
+  color: #537999;
+}
+
+.text-theme-darksteel {
+  color: #2D4861;
+}
+
+/* Modern Gradient Banner */
+.brand-gradient {
+  background: linear-gradient(135deg, #4A7093 0%, #81A6C6 50%, #AACDDC 100%);
+}
+
+.card-accent-gradient {
+  background: linear-gradient(135deg, #F9F5F0 0%, #F3E3D0 100%);
+}
+
+.sky-gradient-card {
+  background: linear-gradient(135deg, #EAF3F7 0%, #AACDDC 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #81A6C6;
+}
