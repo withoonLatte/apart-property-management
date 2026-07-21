@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Tenant, Contract, Room } from '../types/property';
 import { Users, Phone, FileCheck, Search, Plus, Trash2, Edit3, X, AlertTriangle, ShieldCheck } from 'lucide-react';
 
+import { ChecklistModal } from './ChecklistModal';
+
 interface TenantListProps {
   tenants: Tenant[];
   contracts: Contract[];
@@ -23,6 +25,7 @@ export const TenantList: React.FC<TenantListProps> = ({
   const [showModal, setShowModal] = useState(false);
   const [editingTenant, setEditingTenant] = useState<Tenant | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [checklistData, setChecklistData] = useState<{ tenant: Tenant; roomNo: string; type: 'check-in' | 'check-out' } | null>(null);
 
   // Form State
   const [fullName, setFullName] = useState('');
@@ -193,11 +196,18 @@ export const TenantList: React.FC<TenantListProps> = ({
               <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
                 <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
                   <FileCheck className="w-4 h-4 text-emerald-600" />
-                  <span>สัญญาเช่าสมบูรณ์</span>
+                  <span>สัญญาเช่าสมบูรณ์ (1 ปี)</span>
                 </div>
 
-                {/* Edit & Delete Action Buttons */}
+                {/* Edit, Checklist & Delete Action Buttons */}
                 <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => setChecklistData({ tenant, roomNo, type: 'check-in' })}
+                    className="p-1 px-2 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[10px] font-bold transition-colors"
+                    title="ตรวจเช็กห้องพักย้ายเข้า-ออก"
+                  >
+                    Check-in
+                  </button>
                   <button
                     onClick={() => openEditModal(tenant)}
                     className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
@@ -420,6 +430,16 @@ export const TenantList: React.FC<TenantListProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Checklist Inspection Modal */}
+      {checklistData && (
+        <ChecklistModal
+          tenant={checklistData.tenant}
+          roomNumber={checklistData.roomNo}
+          type={checklistData.type}
+          onClose={() => setChecklistData(null)}
+        />
       )}
     </div>
   );

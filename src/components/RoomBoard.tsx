@@ -2,20 +2,25 @@ import React, { useState } from 'react';
 import { Room, Tenant } from '../types/property';
 import { Home, Filter, User, Package, Plus, CheckCircle2, Wrench, Clock, ShieldCheck, X } from 'lucide-react';
 
+import { RoomEditModal } from './RoomEditModal';
+
 interface RoomBoardProps {
   rooms: Room[];
   tenants: Tenant[];
   onOpenMeterFormForRoom: (roomNumber: string) => void;
+  onUpdateRoom?: (updatedRoom: Room) => void;
 }
 
 export const RoomBoard: React.FC<RoomBoardProps> = ({
   rooms,
   tenants,
   onOpenMeterFormForRoom,
+  onUpdateRoom,
 }) => {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [floorFilter, setFloorFilter] = useState<string>('all');
   const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [editingRoom, setEditingRoom] = useState<Room | null>(null);
 
   const filteredRooms = rooms.filter((room) => {
     const matchStatus = statusFilter === 'all' || room.status === statusFilter;
@@ -271,7 +276,17 @@ export const RoomBoard: React.FC<RoomBoardProps> = ({
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+              <button
+                onClick={() => {
+                  setEditingRoom(selectedRoom);
+                  setSelectedRoom(null);
+                }}
+                className="px-4 py-2 text-xs font-bold text-white bg-[#385878] hover:bg-[#2a435c] rounded-xl shadow-sm"
+              >
+                ✏️ แก้ไขข้อมูลห้องนี้
+              </button>
+
               <button
                 onClick={() => setSelectedRoom(null)}
                 className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-100"
@@ -283,6 +298,17 @@ export const RoomBoard: React.FC<RoomBoardProps> = ({
         </div>
       )}
 
+      {/* Room Edit Modal */}
+      {editingRoom && (
+        <RoomEditModal
+          room={editingRoom}
+          onSave={(updated) => {
+            if (onUpdateRoom) onUpdateRoom(updated);
+            setEditingRoom(null);
+          }}
+          onClose={() => setEditingRoom(null)}
+        />
+      )}
     </div>
   );
 };

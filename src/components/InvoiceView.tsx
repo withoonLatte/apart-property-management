@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Invoice, Property, Tenant } from '../types/property';
 import { InvoiceModal } from './InvoiceModal';
-import { FileText, Filter, CheckCircle2, Clock, AlertTriangle, Plus, Eye, DollarSign } from 'lucide-react';
+import { ReceiptModal } from './ReceiptModal';
+import { FileText, Filter, CheckCircle2, Clock, AlertTriangle, Plus, Eye, DollarSign, Printer } from 'lucide-react';
 
 interface InvoiceViewProps {
   invoices: Invoice[];
@@ -20,6 +21,7 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({
 }) => {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
+  const [receiptInvoice, setReceiptInvoice] = useState<Invoice | null>(null);
 
   const filteredInvoices = invoices.filter((inv) => {
     if (statusFilter === 'all') return true;
@@ -213,7 +215,16 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({
                             <Eye className="w-4 h-4 text-[#537999]" />
                           </button>
 
-                          {inv.status !== 'paid' && (
+                          {inv.status === 'paid' ? (
+                            <button
+                              onClick={() => setReceiptInvoice(inv)}
+                              className="px-2.5 py-1 bg-[#81A6C6] hover:bg-[#688FA3] text-white font-bold rounded-lg text-[11px] transition-colors flex items-center gap-1"
+                              title="พิมพ์ใบเสร็จรับเงิน"
+                            >
+                              <Printer className="w-3 h-3" />
+                              <span>ใบเสร็จ</span>
+                            </button>
+                          ) : (
                             <button
                               onClick={() => onMarkPaid(inv.id)}
                               className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-[11px] transition-colors"
@@ -244,6 +255,16 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({
             onMarkPaid(id);
             setSelectedInvoice(null);
           }}
+        />
+      )}
+
+      {/* Receipt Modal */}
+      {receiptInvoice && (
+        <ReceiptModal
+          invoice={receiptInvoice}
+          property={property}
+          tenant={tenants.find((t) => t.id === receiptInvoice.tenantId)}
+          onClose={() => setReceiptInvoice(null)}
         />
       )}
 

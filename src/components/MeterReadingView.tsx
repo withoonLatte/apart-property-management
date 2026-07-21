@@ -8,6 +8,7 @@ interface MeterReadingViewProps {
   property: Property;
   readings: MeterReading[];
   onAddReading: (reading: MeterReading) => void;
+  onDeleteReading?: (readingId: string) => void;
   selectedRoomNumber?: string;
 }
 
@@ -16,6 +17,7 @@ export const MeterReadingView: React.FC<MeterReadingViewProps> = ({
   property,
   readings,
   onAddReading,
+  onDeleteReading,
   selectedRoomNumber: initialRoomNumber,
 }) => {
   const [selectedRoomNumber, setSelectedRoomNumber] = useState<string>(
@@ -154,7 +156,18 @@ export const MeterReadingView: React.FC<MeterReadingViewProps> = ({
                             {reading.monthYear}
                           </span>
                         </div>
-                        <span className="text-xs text-slate-400 font-mono">{String(reading.recordedAt)}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-slate-400 font-mono">{String(reading.recordedAt)}</span>
+                          {onDeleteReading && (
+                            <button
+                              onClick={() => onDeleteReading(reading.id)}
+                              className="text-rose-400 hover:text-rose-600 p-1 hover:bg-rose-50 rounded-lg transition-colors"
+                              title="ลบรายการจดมิเตอร์นี้"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-200/60">

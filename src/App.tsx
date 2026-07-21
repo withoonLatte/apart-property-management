@@ -20,11 +20,16 @@ import { TicketBoard } from './components/TicketBoard';
 import { TenantList } from './components/TenantList';
 import { SettingsModal } from './components/SettingsModal';
 
+import { LoginModal } from './components/LoginModal';
 import { Property, Room, Tenant, MeterReading, Invoice, MaintenanceTicket } from './types/property';
-import { X, FilePlus } from 'lucide-react';
+import { X, FilePlus, LogOut, ShieldCheck, UserCheck } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>('dashboard');
+
+  // Auth State
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userRole, setUserRole] = useState<'admin' | 'tenant'>('admin');
 
   // Mobile menu drawer state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,9 +39,13 @@ export default function App() {
   const [property, setProperty] = useState<Property>(mockProperty);
 
   // State Stores initialized with mock data
-  const [rooms] = useState<Room[]>(mockRooms);
+  const [rooms, setRooms] = useState<Room[]>(mockRooms);
   const [tenants, setTenants] = useState<Tenant[]>(mockTenants);
   const [contracts] = useState(mockContracts);
+
+  const handleUpdateRoom = (updatedRoom: Room) => {
+    setRooms((prev) => prev.map((r) => (r.id === updatedRoom.id ? updatedRoom : r)));
+  };
 
   const handleAddTenant = (newTenant: Tenant) => {
     setTenants((prev) => [newTenant, ...prev]);
@@ -48,6 +57,10 @@ export default function App() {
 
   const handleDeleteTenant = (tenantId: string) => {
     setTenants((prev) => prev.filter((t) => t.id !== tenantId));
+  };
+
+  const handleDeleteReading = (readingId: string) => {
+    setReadings((prev) => prev.filter((r) => r.id !== readingId));
   };
   const [readings, setReadings] = useState<MeterReading[]>(mockMeterReadings);
   const [invoices, setInvoices] = useState<Invoice[]>(mockInvoices);
@@ -174,6 +187,7 @@ export default function App() {
               rooms={rooms}
               tenants={tenants}
               onOpenMeterFormForRoom={handleOpenMeterForRoom}
+              onUpdateRoom={handleUpdateRoom}
             />
           )}
 
@@ -183,6 +197,7 @@ export default function App() {
               property={property}
               readings={readings}
               onAddReading={handleAddReading}
+              onDeleteReading={handleDeleteReading}
               selectedRoomNumber={meterFormRoom}
             />
           )}
@@ -317,6 +332,16 @@ export default function App() {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Login Security Modal Overlay */}
+      {!isLoggedIn && (
+        <LoginModal
+          onLoginSuccess={(role) => {
+            setUserRole(role);
+            setIsLoggedIn(true);
+          }}
+        />
       )}
 
     </div>
