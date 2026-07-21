@@ -15,8 +15,8 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ invoice, property, t
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white max-w-xl w-full rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 print:static print:bg-white print:p-0 print:block">
+      <div className="bg-white max-w-xl w-full rounded-2xl shadow-2xl overflow-hidden border border-slate-200 print:shadow-none print:border-none print:max-w-full print:rounded-none">
         
         {/* Modal Top Bar */}
         <div className="bg-slate-900 text-white p-4 flex justify-between items-center print:hidden">
@@ -39,7 +39,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ invoice, property, t
         </div>
 
         {/* Printable Area */}
-        <div className="p-8 space-y-6 text-slate-800 text-xs bg-white font-sans">
+        <div className="p-8 space-y-5 text-slate-800 text-xs bg-white font-sans print:p-4">
           
           {/* Header Banner */}
           <div className="border-b-2 border-slate-900 pb-4 flex justify-between items-start">

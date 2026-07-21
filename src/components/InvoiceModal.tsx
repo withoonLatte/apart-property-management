@@ -22,8 +22,8 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 border border-slate-200">
+    <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 print:static print:bg-white print:p-0 print:block">
+      <div className="bg-white max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 border border-slate-200 print:shadow-none print:border-none print:max-w-full print:rounded-none">
         
         {/* Action Header bar (Non-printable) */}
         <div className="bg-slate-900 text-white p-4 flex justify-between items-center print:hidden">
@@ -71,7 +71,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
         </div>
 
         {/* Printable Invoice Document Body */}
-        <div className="p-8 space-y-6 max-h-[85vh] overflow-y-auto bg-white font-sans">
+        <div className="p-8 space-y-5 max-h-[85vh] overflow-y-auto bg-white font-sans print:max-h-none print:overflow-visible print:p-4">
           
           {/* Header & Property Info */}
           <div className="flex justify-between items-start border-b border-slate-200 pb-6">

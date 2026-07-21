@@ -60,6 +60,54 @@ body {
   background: linear-gradient(135deg, #F9F5F0 0%, #F3E3D0 100%);
 }
 
+/* Print & PDF Layout Optimizations */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Hide background navigation & modal backdrops */
+  header, nav, sidebar, aside, .print\:hidden, .backdrop-blur-sm {
+    display: none !important;
+  }
+
+  /* Reset fixed modal overlays for print */
+  .fixed {
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  /* Force full width without scrollbar truncations */
+  .max-w-2xl, .max-w-xl, .max-w-lg, .max-w-md {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .max-h-\[85vh\] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  tr, table, .avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
 .sky-gradient-card {
   background: linear-gradient(135deg, #EAF3F7 0%, #AACDDC 100%);
 }
