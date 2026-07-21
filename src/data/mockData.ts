@@ -31,7 +31,6 @@ export const mockProperty: Property = {
     waterRatePerUnit: 18,
     waterMinCharge: 100,
     electricRatePerUnit: 8,
-    commonFeeMonthly: 300,
   },
   createdAt: '2025-01-15',
 };

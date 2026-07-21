@@ -111,9 +111,8 @@ export default function App() {
       rentAmount: invRent,
       waterAmount: 216,
       electricAmount: 1280,
-      commonFeeAmount: property.utilityRates.commonFeeMonthly,
       additionalItems: [],
-      totalAmount: invRent + 216 + 1280 + property.utilityRates.commonFeeMonthly,
+      totalAmount: invRent + 216 + 1280,
       status: 'unpaid',
       createdAt: new Date().toISOString().split('T')[0],
     };
@@ -296,7 +295,7 @@ export default function App() {
                 </div>
                 <div className="flex justify-between">
                   <span>ค่าส่วนกลาง:</span>
-                  <strong className="font-mono">฿{property.utilityRates.commonFeeMonthly}</strong>
+                  <strong className="text-emerald-700 font-medium">รวมในค่าเช่าแล้ว</strong>
                 </div>
               </div>
 

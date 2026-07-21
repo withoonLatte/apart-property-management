@@ -26,7 +26,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const [waterRate, setWaterRate] = useState(property.utilityRates.waterRatePerUnit);
   const [electricRate, setElectricRate] = useState(property.utilityRates.electricRatePerUnit);
-  const [commonFee, setCommonFee] = useState(property.utilityRates.commonFeeMonthly);
 
   const [savedSuccess, setSavedSuccess] = useState(false);
 
@@ -52,7 +51,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         ...property.utilityRates,
         waterRatePerUnit: Number(waterRate),
         electricRatePerUnit: Number(electricRate),
-        commonFeeMonthly: Number(commonFee),
       },
     };
 
@@ -206,10 +204,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="space-y-3">
             <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2">
               <Zap className="w-4 h-4 text-amber-500" />
-              <span>อัตราค่าสาธารณูปโภค & ส่วนกลาง</span>
+              <span>อัตราค่าสาธารณูปโภค (ค่าน้ำ - ค่าไฟ)</span>
             </h4>
 
-            <div className="grid grid-cols-3 gap-3 bg-[#F3E3D0]/50 p-4 rounded-xl border border-[#D2C4B4]/50">
+            <div className="grid grid-cols-2 gap-3 bg-[#F3E3D0]/50 p-4 rounded-xl border border-[#D2C4B4]/50">
               <div>
                 <label className="block font-semibold text-blue-900 mb-1 flex items-center gap-1">
                   <Droplet className="w-3.5 h-3.5 text-blue-600" />
@@ -235,19 +233,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   value={electricRate}
                   onChange={(e) => setElectricRate(Number(e.target.value))}
                   className="w-full border border-amber-200 rounded-xl p-2 text-center font-mono font-bold text-sm text-slate-800"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-800 mb-1">
-                  ส่วนกลาง (฿/เดือน)
-                </label>
-                <input
-                  type="number"
-                  required
-                  value={commonFee}
-                  onChange={(e) => setCommonFee(Number(e.target.value))}
-                  className="w-full border border-slate-200 rounded-xl p-2 text-center font-mono font-bold text-sm text-slate-800"
                 />
               </div>
             </div>

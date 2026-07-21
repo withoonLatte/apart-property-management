@@ -17,7 +17,6 @@ export interface UtilityRates {
   waterRatePerUnit: number;
   waterMinCharge?: number;
   electricRatePerUnit: number;
-  commonFeeMonthly: number;
 }
 
 export interface Property {
@@ -129,7 +128,7 @@ export interface Invoice {
   rentAmount: number;
   waterAmount: number;
   electricAmount: number;
-  commonFeeAmount: number;
+  commonFeeAmount?: number;
   additionalItems: InvoiceLineItem[];
   totalAmount: number;
   status: InvoiceStatus;

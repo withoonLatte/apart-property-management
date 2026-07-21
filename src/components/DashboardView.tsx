@@ -116,7 +116,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-3xl font-bold text-slate-900 font-mono">฿{totalExpectedIncome.toLocaleString()}</span>
           </div>
           <div className="mt-2 text-xs text-slate-500 flex justify-between">
-            <span>ค่าเช่า + น้ำไฟ + ส่วนกลาง</span>
+            <span>ค่าเช่า (รวมส่วนกลาง) + ค่าน้ำไฟ</span>
             <span className="text-emerald-600 font-medium font-mono">100%</span>
           </div>
         </div>

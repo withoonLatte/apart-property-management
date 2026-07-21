@@ -130,7 +130,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
                   <td className="py-3 px-3 font-mono">1</td>
-                  <td className="py-3 px-3 font-medium">ค่าเช่าห้องพักประจำเดือน (Monthly Rent)</td>
+                  <td className="py-3 px-3 font-medium">ค่าเช่าห้องพักประจำเดือน (รวมค่าส่วนกลาง)</td>
                   <td className="py-3 px-3 text-center">1 เดือน</td>
                   <td className="py-3 px-3 text-right font-mono font-semibold">
                     {invoice.rentAmount.toLocaleString()}
@@ -155,18 +155,9 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
                   </td>
                 </tr>
 
-                <tr>
-                  <td className="py-3 px-3 font-mono">4</td>
-                  <td className="py-3 px-3 font-medium">ค่าส่วนกลางและดูแลอาคาร (Common Service Fee)</td>
-                  <td className="py-3 px-3 text-center">1 เดือน</td>
-                  <td className="py-3 px-3 text-right font-mono font-semibold">
-                    {invoice.commonFeeAmount.toLocaleString()}
-                  </td>
-                </tr>
-
                 {invoice.additionalItems.map((item, idx) => (
                   <tr key={idx}>
-                    <td className="py-3 px-3 font-mono">{5 + idx}</td>
+                    <td className="py-3 px-3 font-mono">{4 + idx}</td>
                     <td className="py-3 px-3 font-medium">{item.description}</td>
                     <td className="py-3 px-3 text-center">{item.quantity || 1} รายการ</td>
                     <td className="py-3 px-3 text-right font-mono font-semibold">

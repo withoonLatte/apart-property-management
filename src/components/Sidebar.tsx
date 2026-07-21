@@ -127,7 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="flex justify-between">
               <span>ค่าส่วนกลาง:</span>
-              <strong className="text-slate-800 font-mono">{property.utilityRates.commonFeeMonthly} ฿/เดือน</strong>
+              <strong className="text-emerald-700 font-medium">รวมในค่าเช่าแล้ว</strong>
             </div>
           </div>
         </div>
