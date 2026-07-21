@@ -43,7 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       badge: openTicketsCount > 0 ? openTicketsCount : null,
       badgeColor: 'bg-rose-500 text-white',
     },
-    { id: 'tenants' as TabType, label: 'ผู้เชี่ยว & สัญญาเช่า', icon: Users },
+    { id: 'tenants' as TabType, label: 'ผู้เช่า & สัญญาเช่า', icon: Users },
   ];
 
   const bottomNavItems = [

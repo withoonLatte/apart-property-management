@@ -103,7 +103,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
           {/* Tenant & Room Details */}
           <div className="grid grid-cols-2 gap-4 bg-[#F9FAF7] p-4 rounded-xl border border-[#D2C4B4]/40 text-xs">
             <div>
-              <span className="text-slate-500 block mb-0.5 font-medium">ข้อมูลผู้เชี่ยว / Tenant:</span>
+              <span className="text-slate-500 block mb-0.5 font-medium">ข้อมูลผู้เช่า / Tenant:</span>
               <strong className="text-sm text-slate-900 block">{tenant ? tenant.fullName : 'คุณกิตติศักดิ์ เจริญสุข'}</strong>
               <span className="text-slate-500">โทร: {tenant ? tenant.phoneNumber : '089-111-2233'}</span>
             </div>

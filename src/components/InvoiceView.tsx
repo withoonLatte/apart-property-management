@@ -146,7 +146,7 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({
             <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider border-b border-slate-200">
               <tr>
                 <th className="py-3 px-4 font-bold">เลขที่บิล / ห้อง</th>
-                <th className="py-3 px-4 font-bold">ชื่อผู้เชี่ยว</th>
+                <th className="py-3 px-4 font-bold">ชื่อผู้เช่า</th>
                 <th className="py-3 px-4 font-bold">ประจำเดือน</th>
                 <th className="py-3 px-4 font-bold text-right">ยอดรวม (บาท)</th>
                 <th className="py-3 px-4 font-bold text-center">สถานะ</th>

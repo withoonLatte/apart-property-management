@@ -50,7 +50,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             ยินดีต้อนรับกลับ, คุณสมชาย 👋
           </h1>
           <p className="mt-2 text-sm text-slate-100/90 leading-relaxed">
-            อพาร์ทเม้นท์ของคุณมีผู้เชี่ยวพักอยู่ {occupiedRooms} ห้อง จากทั้งหมด {totalRooms} ห้อง ({occupancyRate}%) 
+            อพาร์ทเม้นท์ของคุณมีผู้เช่าพักอยู่ {occupiedRooms} ห้อง จากทั้งหมด {totalRooms} ห้อง ({occupancyRate}%) 
             มียอดชำระแล้ว <strong className="text-[#F3E3D0]">฿{paidIncome.toLocaleString()}</strong>
           </p>
 

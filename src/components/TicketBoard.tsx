@@ -347,7 +347,7 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
                     className="w-full border border-slate-300 rounded-lg p-2.5 font-semibold text-slate-800"
                   >
                     <option value="owner">เจ้าของหอพัก</option>
-                    <option value="tenant">ผู้เชี่ยว</option>
+                    <option value="tenant">ผู้เช่า</option>
                     <option value="shared">คนละครึ่ง</option>
                   </select>
                 </div>

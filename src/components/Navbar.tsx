@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
-                placeholder="ค้นหาห้องพัก, ชื่อผู้เชี่ยว, เลขใบแจ้งหนี้..."
+                placeholder="ค้นหาห้องพัก, ชื่อผู้เช่า, เลขใบแจ้งหนี้..."
                 className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-50 border border-[#D2C4B4]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#81A6C6]/50 focus:bg-white transition-all placeholder:text-slate-400"
               />
             </div>

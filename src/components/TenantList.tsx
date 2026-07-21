@@ -25,10 +25,10 @@ export const TenantList: React.FC<TenantListProps> = ({ tenants, contracts }) =>
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
             <Users className="w-5 h-5 text-[#81A6C6]" />
-            <span>รายชื่อผู้เชี่ยวพักและสัญญาเช่า (Tenants & Contracts)</span>
+            <span>รายชื่อผู้เช่าและสัญญาเช่า (Tenants & Contracts)</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            จัดเก็บข้อมูลทะเบียนผู้เชี่ยว สำเนาบัตรประชาชน บุคคลติดต่อฉุกเฉิน และรายละเอียดสัญญาเช่า
+            จัดเก็บข้อมูลทะเบียนผู้เช่า สำเนาบัตรประชาชน บุคคลติดต่อฉุกเฉิน และรายละเอียดสัญญาเช่า
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export const TenantList: React.FC<TenantListProps> = ({ tenants, contracts }) =>
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
-            placeholder="ค้นหาชื่อผู้เชี่ยว, เบอร์โทร, ห้อง..."
+            placeholder="ค้นหาชื่อผู้เช่า, เบอร์โทร, ห้อง..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-9 pr-4 py-2 text-xs bg-slate-50 border border-[#D2C4B4]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#81A6C6]"
