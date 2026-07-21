@@ -35,7 +35,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
 
-  // Property state
+  // Property & Admin Profile state
+  const [currentUser, setCurrentUser] = useState(mockCurrentUser);
   const [property, setProperty] = useState<Property>(mockProperty);
 
   // State Stores initialized with mock data
@@ -144,7 +145,7 @@ export default function App() {
       {/* Top Navbar */}
       <Navbar
         property={property}
-        user={mockCurrentUser}
+        user={currentUser}
         onOpenMeterModal={() => setActiveTab('meters')}
         onOpenCreateInvoice={() => setShowCreateInvoiceModal(true)}
         activeTab={activeTab}
@@ -176,6 +177,7 @@ export default function App() {
               rooms={rooms}
               invoices={invoices}
               tickets={tickets}
+              adminName={currentUser.displayName}
               onNavigateTab={(tab) => setActiveTab(tab)}
               onOpenMeterModal={() => setActiveTab('meters')}
               onOpenCreateInvoice={() => setShowCreateInvoiceModal(true)}
@@ -237,7 +239,11 @@ export default function App() {
       {showSettingsModal && (
         <SettingsModal
           property={property}
-          onSave={(updated) => setProperty(updated)}
+          adminName={currentUser.displayName}
+          onSave={(updatedProperty, newAdminName) => {
+            setProperty(updatedProperty);
+            setCurrentUser((prev) => ({ ...prev, displayName: newAdminName }));
+          }}
           onClose={() => setShowSettingsModal(false)}
         />
       )}

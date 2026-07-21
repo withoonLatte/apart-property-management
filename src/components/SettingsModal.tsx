@@ -4,15 +4,18 @@ import { Settings, X, Save, CheckCircle2, Building2, CreditCard, Zap, Droplet } 
 
 interface SettingsModalProps {
   property: Property;
-  onSave: (updatedProperty: Property) => void;
+  adminName: string;
+  onSave: (updatedProperty: Property, newAdminName: string) => void;
   onClose: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   property,
+  adminName: initialAdminName,
   onSave,
   onClose,
 }) => {
+  const [adminName, setAdminName] = useState(initialAdminName);
   const [propertyName, setPropertyName] = useState(property.name);
   const [street, setStreet] = useState(property.address.street);
   const [subDistrict, setSubDistrict] = useState(property.address.subDistrict);
@@ -54,7 +57,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       },
     };
 
-    onSave(updated);
+    onSave(updated, adminName);
     setSavedSuccess(true);
 
     setTimeout(() => {
@@ -98,6 +101,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         {/* Form Content */}
         <form onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[78vh] overflow-y-auto text-xs">
           
+          {/* Section 0: Admin Profile Name */}
+          <div className="space-y-3">
+            <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2">
+              <Building2 className="w-4 h-4 text-[#81A6C6]" />
+              <span>ข้อมูลผู้ดูแลระบบ (Admin Profile)</span>
+            </h4>
+
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">ชื่อผู้ดูแลระบบ / เจ้าของโครงการ</label>
+              <input
+                type="text"
+                required
+                placeholder="เช่น คุณสมชาย ดีมาก"
+                value={adminName}
+                onChange={(e) => setAdminName(e.target.value)}
+                className="w-full border border-slate-300 rounded-xl p-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-[#81A6C6]"
+              />
+            </div>
+          </div>
+
           {/* Section 1: Property Name & Address */}
           <div className="space-y-3">
             <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2">

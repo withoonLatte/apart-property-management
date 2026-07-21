@@ -6,6 +6,7 @@ interface DashboardViewProps {
   rooms: Room[];
   invoices: Invoice[];
   tickets: MaintenanceTicket[];
+  adminName?: string;
   onNavigateTab: (tab: 'rooms' | 'meters' | 'invoices' | 'tickets') => void;
   onOpenMeterModal: () => void;
   onOpenCreateInvoice: () => void;
@@ -15,6 +16,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   rooms,
   invoices,
   tickets,
+  adminName = 'คุณสมชาย',
   onNavigateTab,
   onOpenMeterModal,
   onOpenCreateInvoice,
@@ -47,7 +49,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             สรุปข้อมูลประจำเดือน กรกฎาคม 2026
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            ยินดีต้อนรับกลับ, คุณสมชาย 👋
+            ยินดีต้อนรับกลับ, {adminName} 👋
           </h1>
           <p className="mt-2 text-sm text-slate-100/90 leading-relaxed">
             อพาร์ทเม้นท์ของคุณมีผู้เช่าพักอยู่ {occupiedRooms} ห้อง จากทั้งหมด {totalRooms} ห้อง ({occupancyRate}%) 
