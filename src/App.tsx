@@ -418,7 +418,7 @@ export default function App() {
       {/* Top Navbar */}
       <Navbar
         property={property}
-        user={{ ...currentUser, displayName: userRole === 'ceo' ? 'CEO' : 'Admin' }}
+        user={currentUser}
         onOpenMeterModal={() => setActiveTab('meters')}
         onOpenCreateInvoice={() => setShowCreateInvoiceModal(true)}
         activeTab={activeTab}
@@ -453,7 +453,7 @@ export default function App() {
               rooms={rooms}
               invoices={invoices}
               tickets={tickets}
-              adminName={userRole === 'ceo' ? 'CEO' : 'Admin'}
+              adminName={currentUser.displayName || (userRole === 'ceo' ? 'CEO' : 'Admin')}
               onNavigateTab={(tab) => setActiveTab(tab)}
               onOpenMeterModal={() => setActiveTab('meters')}
               onOpenCreateInvoice={() => setShowCreateInvoiceModal(true)}
