@@ -54,10 +54,10 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
     <div className="space-y-6">
       
       {/* Header Banner */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm flex flex-wrap justify-between items-center gap-3">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-100/80 shadow-premium flex flex-wrap justify-between items-center gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-[#81A6C6]" />
+            <Wrench className="w-5 h-5 text-[#6366F1]" />
             <span>รายการแจ้งซ่อมบำรุง (Maintenance)</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -67,7 +67,7 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-[#81A6C6] hover:bg-[#688FA3] active:scale-95 rounded-xl shadow-sm transition-all"
+          className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-[#6366F1] hover:bg-[#688FA3] active:scale-95 rounded-xl shadow-sm transition-all"
         >
           <Plus className="w-4 h-4" />
           <span>แจ้งเรื่องซ่อมใหม่</span>
@@ -292,7 +292,7 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
                 <select
                   value={roomId}
                   onChange={(e) => setRoomId(e.target.value)}
-                  className="w-full border border-slate-300 rounded-lg p-2.5 font-bold font-mono text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
+                  className="w-full border border-slate-300 rounded-lg p-2.5 font-bold font-mono text-slate-800 focus:ring-2 focus:ring-[#6366F1]"
                 >
                   <option value="101">ห้อง 101</option>
                   <option value="102">ห้อง 102</option>
@@ -310,7 +310,7 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
                   placeholder="เช่น แอร์ไม่เย็น, ก๊อกน้ำหยด, ท่ออุดตัน..."
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full border border-slate-300 rounded-lg p-2.5 text-base sm:text-xs text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
+                  className="w-full border border-slate-300 rounded-lg p-2.5 text-base sm:text-xs text-slate-800 focus:ring-2 focus:ring-[#6366F1]"
                 />
               </div>
 
@@ -321,7 +321,7 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
                   placeholder="อธิบายรายละเอียดคร่าวๆ..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full border border-slate-300 rounded-lg p-2.5 text-base sm:text-xs text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
+                  className="w-full border border-slate-300 rounded-lg p-2.5 text-base sm:text-xs text-slate-800 focus:ring-2 focus:ring-[#6366F1]"
                 />
               </div>
 
@@ -363,7 +363,7 @@ export const TicketBoard: React.FC<TicketBoardProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 font-bold text-white bg-[#81A6C6] hover:bg-[#688FA3] rounded-xl shadow-sm"
+                  className="px-5 py-2 font-bold text-white bg-[#6366F1] hover:bg-[#688FA3] rounded-xl shadow-sm"
                 >
                   บันทึกเรื่องแจ้งซ่อม
                 </button>

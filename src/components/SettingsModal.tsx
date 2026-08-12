@@ -1,21 +1,27 @@
 import React, { useState } from 'react';
-import { Property } from '../types/property';
-import { Settings, X, Save, CheckCircle2, Building2, CreditCard, Zap, Droplet } from 'lucide-react';
+import { Property, UserProfile } from '../types/property';
+import { Settings, X, Save, CheckCircle2, Building2, CreditCard, Zap, Droplet, AlertCircle } from 'lucide-react';
 
 interface SettingsModalProps {
   property: Property;
-  adminName: string;
-  onSave: (updatedProperty: Property, newAdminName: string) => void;
+  currentUser: UserProfile;
+  userRole: 'ceo' | 'admin';
+  onSave: (updatedProperty: Property) => Promise<void>;
+  onSaveUser: (updatedUser: UserProfile) => Promise<void>;
   onClose: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   property,
-  adminName: initialAdminName,
+  currentUser,
+  userRole,
   onSave,
+  onSaveUser,
   onClose,
 }) => {
-  const [adminName, setAdminName] = useState(initialAdminName);
+  const [ceoPassword, setCeoPassword] = useState(property.ceoPassword || '123456');
+  const [adminPassword, setAdminPassword] = useState(property.adminPassword || '636360');
+  const [displayName, setDisplayName] = useState(currentUser.displayName);
   const [propertyName, setPropertyName] = useState(property.name);
   const [street, setStreet] = useState(property.address.street);
   const [subDistrict, setSubDistrict] = useState(property.address.subDistrict);
@@ -29,11 +35,51 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const [waterRate, setWaterRate] = useState(property.utilityRates.waterRatePerUnit);
   const [electricRate, setElectricRate] = useState(property.utilityRates.electricRatePerUnit);
+  const [logoUrl, setLogoUrl] = useState(property.logoUrl || '');
 
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          const MAX_SIZE = 120; // Compress to keep Firestore document size tiny
+          if (width > height) {
+            if (width > MAX_SIZE) {
+              height *= MAX_SIZE / width;
+              width = MAX_SIZE;
+            }
+          } else {
+            if (height > MAX_SIZE) {
+              width *= MAX_SIZE / height;
+              height = MAX_SIZE;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx?.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/png', 0.7); // Compress
+          setLogoUrl(dataUrl);
+        };
+        img.src = reader.result as string;
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSaving(true);
+    setSaveError(null);
 
     const updated: Property = {
       ...property,
@@ -55,15 +101,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         waterRatePerUnit: Number(waterRate),
         electricRatePerUnit: Number(electricRate),
       },
+      logoUrl,
+      ceoPassword,
+      adminPassword,
     };
 
-    onSave(updated, adminName);
-    setSavedSuccess(true);
-
-    setTimeout(() => {
-      setSavedSuccess(false);
-      onClose();
-    }, 1200);
+    try {
+      await onSave(updated);
+      await onSaveUser({
+        ...currentUser,
+        displayName: displayName,
+      });
+      setSavedSuccess(true);
+      setTimeout(() => {
+        setSavedSuccess(false);
+        onClose();
+      }, 1200);
+    } catch (error: any) {
+      console.error("Firebase save blocked:", error);
+      setSaveError(error?.message || "บันทึกข้อมูลไม่สำเร็จเนื่องจากติดสิทธิ์ความปลอดภัยคลาวด์ (Firestore Write Rules Error)");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -73,7 +132,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         {/* Modal Header */}
         <div className="bg-slate-900 text-white p-5 flex justify-between items-center">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#81A6C6]/20 border border-[#81A6C6]/40 flex items-center justify-center text-[#AACDDC]">
+            <div className="w-9 h-9 rounded-xl bg-[#6366F1]/20 border border-[#6366F1]/40 flex items-center justify-center text-[#00c6ff]">
               <Settings className="w-5 h-5" />
             </div>
             <div>
@@ -98,33 +157,129 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
         )}
 
+        {/* Error Alert */}
+        {saveError && (
+          <div className="bg-rose-50 border-b border-rose-200 text-rose-800 px-5 py-3 text-xs font-semibold flex items-center gap-2 animate-in text-rose-700 animate-pulse duration-150">
+            <AlertCircle className="w-4 h-4 text-rose-600" />
+            <span>{saveError}</span>
+          </div>
+        )}
+
         {/* Form Content */}
         <form onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[78vh] overflow-y-auto text-xs">
           
           {/* Section 0: Admin Profile Name */}
           <div className="space-y-3">
             <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2">
-              <Building2 className="w-4 h-4 text-[#81A6C6]" />
+              <Building2 className="w-4 h-4 text-[#6366F1]" />
               <span>ข้อมูลผู้ดูแลระบบ (Admin Profile)</span>
             </h4>
 
-            <div>
-              <label className="block font-medium text-slate-700 mb-1">ชื่อผู้ดูแลระบบ / เจ้าของโครงการ</label>
-              <input
-                type="text"
-                required
-                placeholder="เช่น คุณสมชาย ดีมาก"
-                value={adminName}
-                onChange={(e) => setAdminName(e.target.value)}
-                className="w-full border border-slate-300 rounded-xl p-2.5 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-[#81A6C6]"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block font-medium text-slate-700 mb-1">ระดับสิทธิ์</label>
+                <input
+                  type="text"
+                  disabled
+                  value={userRole === 'ceo' ? 'CEO (ผู้บริหารสูงสุด)' : 'Admin (ผู้ดูแลระบบ)'}
+                  className="w-full bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-sm font-bold text-slate-500 cursor-not-allowed"
+                />
+              </div>
+
+              <div>
+                <label className="block font-medium text-slate-700 mb-1">ชื่อผู้ใช้งานที่แสดงผล (Display Name)</label>
+                <input
+                  type="text"
+                  required
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-900 font-bold focus:ring-2 focus:ring-[#6366F1] text-sm"
+                />
+              </div>
             </div>
+
+            {/* Logo Upload Section */}
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-2 space-y-2">
+              <span className="font-semibold text-slate-700 block">โลโก้โครงการ / โลโก้อพาร์ทเม้นท์ (Property Logo)</span>
+              <div className="flex items-center gap-4">
+                {logoUrl ? (
+                  <div className="w-16 h-16 rounded-xl border border-slate-300 overflow-hidden bg-white flex items-center justify-center shadow-sm animate-in fade-in">
+                    <img src={logoUrl} alt="Property Logo" className="w-full h-full object-contain" />
+                  </div>
+                ) : (
+                  <div className="w-16 h-16 rounded-xl border border-dashed border-slate-300 flex items-center justify-center bg-white text-slate-400 text-[10px] font-semibold text-center p-1">
+                    ใช้โลโก้คริสตัลเริ่มต้น
+                  </div>
+                )}
+                
+                <div className="flex-1 space-y-1">
+                  <label className="inline-block bg-[#6366F1] hover:bg-[#688FA3] text-white px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer transition-colors shadow-sm">
+                    <span>อัปโหลดรูปภาพโลโก้ใหม่</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleLogoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  <p className="text-[10px] text-slate-500">รองรับไฟล์รูปภาพ PNG, JPG, GIF</p>
+                  {logoUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setLogoUrl('')}
+                      className="text-[10px] text-rose-500 font-bold block hover:underline cursor-pointer"
+                    >
+                      รีเซ็ตกลับเป็นโลโก้เริ่มต้น
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Password Changing Fields (CEO only) */}
+            {userRole === 'ceo' && (
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-3 space-y-3">
+                <span className="font-bold text-slate-800 block text-xs">🔐 เปลี่ยนรหัสผ่านเข้าใช้งาน (สำหรับ CEO)</span>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-medium text-slate-700 mb-1">รหัสผ่าน CEO (ปัจจุบัน/ใหม่)</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="เดิม: 123456"
+                      value={ceoPassword}
+                      onChange={(e) => setCeoPassword(e.target.value.replace(/\s/g, ''))}
+                      className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-900 font-bold focus:ring-2 focus:ring-[#6366F1]"
+                    />
+                    <span className="text-[10px] text-slate-400 mt-1 block">ใช้สำหรับเข้าสู่ระบบสิทธิ์ CEO</span>
+                  </div>
+                  <div>
+                    <label className="block font-medium text-slate-700 mb-1">รหัสผ่าน Admin (ปัจจุบัน/ใหม่)</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="เดิม: 636360"
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value.replace(/\s/g, ''))}
+                      className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-900 font-bold focus:ring-2 focus:ring-[#6366F1]"
+                    />
+                    <span className="text-[10px] text-slate-400 mt-1 block">ใช้สำหรับเข้าสู่ระบบสิทธิ์ Admin</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {userRole !== 'ceo' && (
+              <div className="bg-[#F3E3D0]/30 p-3 rounded-xl border border-[#D2C4B4]/40 mt-3 text-slate-600 text-[11px]">
+                🔒 เฉพาะผู้ใช้งานสิทธิ์ <strong>CEO</strong> เท่านั้นที่สามารถเปลี่ยนรหัสผ่านได้
+              </div>
+            )}
           </div>
 
           {/* Section 1: Property Name & Address */}
           <div className="space-y-3">
             <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2">
-              <Building2 className="w-4 h-4 text-[#81A6C6]" />
+              <Building2 className="w-4 h-4 text-[#6366F1]" />
               <span>ข้อมูลโครงการ & ที่อยู่</span>
             </h4>
 
@@ -135,7 +290,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 required
                 value={propertyName}
                 onChange={(e) => setPropertyName(e.target.value)}
-                className="w-full border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
+                className="w-full border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-[#6366F1]"
               />
             </div>
 
@@ -185,41 +340,53 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   type="text"
                   value={zipCode}
                   onChange={(e) => setZipCode(e.target.value)}
-                  className="w-full border border-slate-300 rounded-xl p-2.5 font-mono text-slate-800"
+                  className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 font-mono"
                 />
               </div>
             </div>
           </div>
 
-          {/* Section 2: PromptPay Payment Settings */}
+          {/* Section 2: PromptPay Account */}
           <div className="space-y-3">
             <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-2">
-              <CreditCard className="w-4 h-4 text-[#81A6C6]" />
-              <span>บัญชีรับชำระเงิน (PromptPay)</span>
+              <CreditCard className="w-4 h-4 text-emerald-600" />
+              <span>บัญชีการรับเงิน (PromptPay QR Code)</span>
             </h4>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">ชื่อบัญชีรับเงิน</label>
+                <label className="block font-medium text-slate-700 mb-1">ประเภทบัญชี</label>
+                <select
+                  value={accountType}
+                  onChange={(e) => setAccountType(e.target.value as 'nat_id' | 'mobile')}
+                  className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 bg-white"
+                >
+                  <option value="mobile">เบอร์มือถือ</option>
+                  <option value="nat_id">เลขบัตรประชาชน</option>
+                </select>
+              </div>
+              <div className="col-span-2">
+                <label className="block font-medium text-slate-700 mb-1">ชื่อบัญชีรับเงิน (ภาษาอังกฤษ/ไทย)</label>
                 <input
                   type="text"
                   required
+                  placeholder="เช่น นายสมชาย ดีมาก"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
                   className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 font-semibold"
                 />
               </div>
+            </div>
 
-              <div>
-                <label className="block font-medium text-slate-700 mb-1">เลขพร้อมเพย์ (PromptPay No.)</label>
-                <input
-                  type="text"
-                  required
-                  value={accountNo}
-                  onChange={(e) => setAccountNo(e.target.value)}
-                  className="w-full border border-slate-300 rounded-xl p-2.5 font-mono text-slate-800 font-bold"
-                />
-              </div>
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">เลขพร้อมเพย์ (PromptPay No.)</label>
+              <input
+                type="text"
+                required
+                value={accountNo}
+                onChange={(e) => setAccountNo(e.target.value)}
+                className="w-full border border-slate-300 rounded-xl p-2.5 font-mono text-slate-800 font-bold"
+              />
             </div>
           </div>
 
@@ -265,17 +432,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="pt-3 border-t border-slate-100 flex justify-end gap-2">
             <button
               type="button"
+              onClick={() => {
+                if (window.confirm("คุณต้องการล้างแคชเครื่องและดึงข้อมูลใหม่จากฐานข้อมูลคลาวด์ใช่หรือไม่?")) {
+                  localStorage.clear();
+                  window.location.reload();
+                }
+              }}
+              className="px-4 py-2 font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700 border border-rose-200 hover:border-rose-300 rounded-xl transition-all mr-auto cursor-pointer"
+            >
+              ล้างแคชเครื่องนี้ (Reset Cache)
+            </button>
+            <button
+              type="button"
               onClick={onClose}
-              className="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
+              className="px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
             >
               ยกเลิก
             </button>
             <button
               type="submit"
-              className="px-5 py-2 font-bold text-white bg-[#81A6C6] hover:bg-[#688FA3] active:scale-95 rounded-xl shadow-sm flex items-center gap-1.5 transition-all"
+              disabled={isSaving}
+              className={`px-5 py-2 font-bold text-white bg-[#6366F1] hover:bg-[#688FA3] active:scale-95 rounded-xl shadow-sm flex items-center gap-1.5 transition-all cursor-pointer ${
+                isSaving ? 'opacity-50 cursor-not-allowed' : ''
+              }`}
             >
               <Save className="w-4 h-4" />
-              <span>บันทึกการตั้งค่า</span>
+              <span>{isSaving ? 'กำลังบันทึก...' : 'บันทึกการตั้งค่า'}</span>
             </button>
           </div>
         </form>

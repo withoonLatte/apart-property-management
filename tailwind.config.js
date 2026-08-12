@@ -8,21 +8,21 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#F9FAF7',
-          100: '#F3E3D0', // Cream / Warm Linen
-          200: '#D2C4B4', // Sand / Taupe
-          300: '#AACDDC', // Sky Blue
-          400: '#81A6C6', // Steel Blue (Primary Accent)
-          500: '#648BAF',
-          600: '#4B7196',
-          700: '#385878',
-          800: '#284059',
-          900: '#1B2C3F',
+          50: '#F5F3FF',
+          100: '#E0F2FE',
+          200: '#C084FC',
+          300: '#00c6ff',
+          400: '#6366F1',
+          500: '#4F46E5',
+          600: '#4338CA',
+          700: '#3730A3',
+          800: '#312E81',
+          900: '#1E1B4B',
         },
-        steel: '#81A6C6',
-        skysoft: '#AACDDC',
-        cream: '#F3E3D0',
-        sand: '#D2C4B4',
+        steel: '#6366F1',
+        skysoft: '#00c6ff',
+        cream: '#F5F3FF',
+        sand: '#E0F2FE',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Prompt', 'sans-serif'],

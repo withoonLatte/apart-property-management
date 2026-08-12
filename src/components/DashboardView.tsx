@@ -59,7 +59,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               onClick={onOpenMeterModal}
-              className="px-4 py-2 text-xs font-bold text-[#2B4A66] bg-[#F3E3D0] hover:bg-white transition-all rounded-xl shadow-sm flex items-center gap-1.5 active:scale-95"
+              className="px-4 py-2 text-xs font-bold text-[#4338CA] bg-[#F3E3D0] hover:bg-white transition-all rounded-xl shadow-sm flex items-center gap-1.5 active:scale-95"
             >
               <Gauge className="w-4 h-4 text-[#4B7196]" />
               <span>บันทึกมิเตอร์น้ำ-ไฟ</span>
@@ -83,12 +83,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Occupancy Card */}
-        <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium hover-glow transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               อัตราการเข้าพัก
             </span>
-            <div className="w-10 h-10 rounded-xl bg-[#81A6C6]/15 flex items-center justify-center text-[#537999]">
+            <div className="w-10 h-10 rounded-xl bg-[#6366F1]/15 flex items-center justify-center text-[#6366F1]">
               <Home className="w-5 h-5" />
             </div>
           </div>
@@ -97,7 +97,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-xs text-slate-500">({occupiedRooms}/{totalRooms} ห้อง)</span>
           </div>
           <div className="mt-3 w-full bg-slate-100 h-2 rounded-full overflow-hidden flex">
-            <div style={{ width: `${(occupiedRooms/totalRooms)*100}%` }} className="bg-[#81A6C6]" />
+            <div style={{ width: `${(occupiedRooms/totalRooms)*100}%` }} className="bg-[#6366F1]" />
             <div style={{ width: `${(vacantRooms/totalRooms)*100}%` }} className="bg-emerald-400" />
             <div style={{ width: `${(reservedRooms/totalRooms)*100}%` }} className="bg-amber-400" />
             <div style={{ width: `${(maintenanceRooms/totalRooms)*100}%` }} className="bg-rose-400" />
@@ -105,7 +105,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Total Income Card */}
-        <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium hover-glow transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               ยอดคาดการณ์เดือนนี้
@@ -124,7 +124,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Paid Income Card */}
-        <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium hover-glow transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               รับชำระแล้ว
@@ -143,7 +143,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Maintenance Tickets Card */}
-        <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium hover-glow transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
               แจ้งซ่อมรอดำเนินการ
@@ -168,7 +168,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Room Status Overview Card */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-[#D2C4B4]/50 shadow-sm">
+        <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-100/80 shadow-premium">
           <div className="flex justify-between items-center mb-6">
             <div>
               <h2 className="text-base font-bold text-slate-800">สถานะห้องพักแยกตามประเภท</h2>
@@ -176,7 +176,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             <button
               onClick={() => onNavigateTab('rooms')}
-              className="text-xs font-semibold text-[#537999] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#6366F1] hover:underline flex items-center gap-1"
             >
               <span>ดูผังห้องทั้งหมด</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -185,8 +185,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             
-            <div className="bg-[#81A6C6]/10 p-4 rounded-xl border border-[#81A6C6]/20 text-center">
-              <span className="w-3 h-3 rounded-full bg-[#81A6C6] inline-block mb-1"></span>
+            <div className="bg-[#6366F1]/10 p-4 rounded-xl border border-[#6366F1]/20 text-center">
+              <span className="w-3 h-3 rounded-full bg-[#6366F1] inline-block mb-1"></span>
               <div className="text-2xl font-bold text-slate-800 font-mono">{occupiedRooms}</div>
               <div className="text-xs font-medium text-slate-600">มีผู้เช่าแล้ว</div>
             </div>
@@ -223,7 +223,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   onClick={() => onNavigateTab('rooms')}
                   className={`p-3 rounded-xl border text-center cursor-pointer transition-all hover:scale-105 ${
                     room.status === 'occupied'
-                      ? 'bg-[#81A6C6]/15 border-[#81A6C6]/40 text-[#2C4861]'
+                      ? 'bg-[#6366F1]/15 border-[#6366F1]/40 text-[#4338CA]'
                       : room.status === 'vacant'
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                       : room.status === 'reserved'
@@ -245,7 +245,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Recent Activity & Quick Actions Side Card */}
         <div className="space-y-4">
           
-          <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm">
+          <div className="bg-white p-5 rounded-2xl border border-slate-100/80 shadow-premium">
             <h3 className="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
               <Wrench className="w-4 h-4 text-rose-500" />
               <span>การแจ้งซ่อมล่าสุด</span>
@@ -278,7 +278,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
             <button
               onClick={() => onNavigateTab('tickets')}
-              className="w-full mt-4 py-2 text-xs font-semibold text-center text-[#537999] hover:bg-[#81A6C6]/10 rounded-xl transition-colors"
+              className="w-full mt-4 py-2 text-xs font-semibold text-center text-[#6366F1] hover:bg-[#6366F1]/10 rounded-xl transition-colors"
             >
               ดูรายการแจ้งซ่อมทั้งหมด →
             </button>

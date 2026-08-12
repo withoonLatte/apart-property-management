@@ -1,221 +1,139 @@
 import React, { useState } from 'react';
-import { Lock, ShieldCheck, UserCheck, KeyRound, AlertCircle, LogOut } from 'lucide-react';
+import { ShieldCheck, KeyRound, AlertCircle, Eye, EyeOff, UserCheck, Lock } from 'lucide-react';
 
 interface LoginModalProps {
-  onLoginSuccess: (role: 'admin' | 'tenant') => void;
+  ceoPassword?: string;
+  adminPassword?: string;
+  onLoginSuccess: (role: 'ceo' | 'admin') => void;
 }
 
-export const LoginModal: React.FC<LoginModalProps> = ({ onLoginSuccess }) => {
-  const [loginMode, setLoginMode] = useState<'pin' | 'password'>('pin');
-  const [pin, setPin] = useState('');
-  const [username, setUsername] = useState('admin');
+export const LoginModal: React.FC<LoginModalProps> = ({
+  ceoPassword = '123456',
+  adminPassword = '636360',
+  onLoginSuccess,
+}) => {
+  const [selectedRole, setSelectedRole] = useState<'ceo' | 'admin'>('ceo');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<'admin' | 'tenant'>('admin');
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handlePinClick = (num: string) => {
-    if (pin.length < 6) {
-      const newPin = pin + num;
-      setPin(newPin);
-      setErrorMsg('');
-      if (newPin.length === 6) {
-        verifyPin(newPin);
-      }
-    }
-  };
-
-  const handlePinDelete = () => {
-    setPin(pin.slice(0, -1));
-    setErrorMsg('');
-  };
-
-  const verifyPin = (enteredPin: string) => {
-    if (enteredPin === '123456' || enteredPin === '000000') {
-      onLoginSuccess(role);
-    } else {
-      setErrorMsg('รหัส PIN ไม่ถูกต้อง (ทดลองใช้: 123456)');
-      setPin('');
-    }
-  };
-
-  const handlePasswordSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === 'admin' && (password === 'admin123' || password === '123456')) {
-      onLoginSuccess(role);
+    const enteredPassword = password.trim();
+
+    if (enteredPassword === ceoPassword) {
+      onLoginSuccess('ceo');
+    } else if (enteredPassword === adminPassword) {
+      onLoginSuccess('admin');
     } else {
-      setErrorMsg('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (ทดลองใช้ admin / admin123)');
+      setErrorMsg('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-white max-w-md w-full rounded-3xl shadow-2xl overflow-hidden border border-[#D2C4B4]/40 animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="bg-[#1A2530] max-w-md w-full rounded-3xl shadow-2xl overflow-hidden border border-slate-700/60 animate-in fade-in zoom-in duration-200">
         
         {/* Top Header */}
-        <div className="bg-gradient-to-r from-slate-900 via-[#385878] to-slate-900 text-white p-6 text-center relative">
-          <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-3 text-[#81A6C6]">
+        <div className="bg-gradient-to-r from-[#203247] via-[#4338CA] to-[#203247] text-white p-6 text-center relative border-b border-slate-700/40">
+          <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-3 text-[#6366F1] shadow-inner animate-pulse">
             <ShieldCheck className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-extrabold tracking-tight">ระบบจัดการอพาร์ตเมนต์</h2>
-          <p className="text-xs text-slate-300 mt-1">กรุณายืนยันตัวตนเพื่อเข้าใช้งานระบบ</p>
+          <h2 className="text-xl font-extrabold tracking-tight text-white">ระบบจัดการอพาร์ตเมนต์</h2>
+          <p className="text-xs text-slate-300 mt-1">เข้าสู่ระบบด้วยสิทธิ์ผู้ใช้งานเพื่อดำเนินการต่อ</p>
         </div>
 
         <div className="p-6 space-y-6">
-          
-          {/* Role Switcher */}
-          <div className="bg-slate-100 p-1 rounded-2xl flex text-xs font-bold text-slate-600">
-            <button
-              type="button"
-              onClick={() => setRole('admin')}
-              className={`flex-1 py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                role === 'admin'
-                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200/80'
-                  : 'hover:text-slate-900'
-              }`}
-            >
-              <UserCheck className="w-4 h-4 text-[#81A6C6]" />
-              <span>ผู้ดูแลระบบ (Admin)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setRole('tenant')}
-              className={`flex-1 py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                role === 'tenant'
-                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200/80'
-                  : 'hover:text-slate-900'
-              }`}
-            >
-              <Lock className="w-4 h-4 text-emerald-600" />
-              <span>ผู้เช่า (Tenant)</span>
-            </button>
-          </div>
-
-          {/* Mode Tabs */}
-          <div className="flex items-center justify-center gap-4 text-xs font-semibold text-slate-500 border-b border-slate-100 pb-3">
-            <button
-              type="button"
-              onClick={() => {
-                setLoginMode('pin');
-                setErrorMsg('');
-              }}
-              className={`pb-1 transition-colors ${
-                loginMode === 'pin' ? 'text-[#385878] font-bold border-b-2 border-[#81A6C6]' : 'hover:text-slate-800'
-              }`}
-            >
-              PIN 6 หลัก
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setLoginMode('password');
-                setErrorMsg('');
-              }}
-              className={`pb-1 transition-colors ${
-                loginMode === 'password' ? 'text-[#385878] font-bold border-b-2 border-[#81A6C6]' : 'hover:text-slate-800'
-              }`}
-            >
-              Username / Password
-            </button>
-          </div>
-
           {errorMsg && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-3 rounded-xl text-xs flex items-center gap-2.5">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
               <span>{errorMsg}</span>
             </div>
           )}
 
-          {/* PIN Mode */}
-          {loginMode === 'pin' && (
-            <div className="space-y-5">
-              {/* PIN Indicator */}
-              <div className="flex justify-center gap-3 py-2">
-                {[0, 1, 2, 3, 4, 5].map((idx) => (
-                  <div
-                    key={idx}
-                    className={`w-4 h-4 rounded-full border-2 transition-all ${
-                      pin.length > idx
-                        ? 'bg-[#385878] border-[#385878] scale-110 shadow-sm'
-                        : 'border-slate-300 bg-slate-50'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              {/* Numeric Keypad */}
-              <div className="grid grid-cols-3 gap-2.5 max-w-xs mx-auto">
-                {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((num) => (
-                  <button
-                    key={num}
-                    type="button"
-                    onClick={() => handlePinClick(num)}
-                    className="h-12 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-slate-800 font-bold text-lg transition-all shadow-sm flex items-center justify-center"
-                  >
-                    {num}
-                  </button>
-                ))}
-                <div />
-                <button
-                  type="button"
-                  onClick={() => handlePinClick('0')}
-                  className="h-12 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 active:scale-95 text-slate-800 font-bold text-lg transition-all shadow-sm flex items-center justify-center"
-                >
-                  0
-                </button>
-                <button
-                  type="button"
-                  onClick={handlePinDelete}
-                  className="h-12 rounded-2xl bg-slate-100 border border-slate-200 hover:bg-slate-200 active:scale-95 text-slate-600 font-semibold text-xs transition-all flex items-center justify-center"
-                >
-                  ลบ
-                </button>
-              </div>
-
-              <p className="text-[11px] text-center text-slate-400">
-                💡 ทดลองใช้ PIN: <strong className="text-slate-700 font-mono">123456</strong>
-              </p>
-            </div>
-          )}
-
-          {/* Password Mode */}
-          {loginMode === 'password' && (
-            <form onSubmit={handlePasswordSubmit} className="space-y-4 text-xs">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">ชื่อผู้ใช้งาน (Username)</label>
-                <input
-                  type="text"
-                  required
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
-                />
-              </div>
-
+          {/* Role Selection Switcher */}
+          <div className="space-y-2">
+            <label className="block text-slate-400 font-semibold text-xs tracking-wider uppercase mb-1">
+              ระดับผู้ใช้งาน
+            </label>
+            <div className="bg-slate-900/60 p-1.5 rounded-2xl flex border border-slate-800 gap-1.5">
               <button
-                type="submit"
-                className="w-full py-3 bg-[#385878] hover:bg-[#2c4660] text-white rounded-xl font-bold shadow-md transition-all active:scale-98 text-xs flex items-center justify-center gap-2"
+                type="button"
+                onClick={() => {
+                  setSelectedRole('ceo');
+                  setErrorMsg('');
+                }}
+                className={`flex-1 py-3 rounded-xl transition-all duration-300 flex flex-col items-center gap-1 cursor-pointer ${
+                  selectedRole === 'ceo'
+                    ? 'bg-gradient-to-r from-[#a855f7] to-[#00c6ff] text-white font-bold shadow-md shadow-slate-950/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
               >
-                <KeyRound className="w-4 h-4" />
-                <span>เข้าสู่ระบบ</span>
+                <div className="flex items-center gap-1.5 text-xs">
+                  <UserCheck className="w-3.5 h-3.5" />
+                  <span>CEO (ผู้บริหาร)</span>
+                </div>
+                <span className="text-[9px] opacity-75 font-normal">จัดการข้อมูลทั้งหมด</span>
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedRole('admin');
+                  setErrorMsg('');
+                }}
+                className={`flex-1 py-3 rounded-xl transition-all duration-300 flex flex-col items-center gap-1 cursor-pointer ${
+                  selectedRole === 'admin'
+                    ? 'bg-gradient-to-r from-[#a855f7] to-[#00c6ff] text-white font-bold shadow-md shadow-slate-950/20'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <div className="flex items-center gap-1.5 text-xs">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Admin (ผู้ดูแล)</span>
+                </div>
+                <span className="text-[9px] opacity-75 font-normal">เข้าได้หมดยกเว้นบัญชี</span>
+              </button>
+            </div>
+          </div>
 
-              <p className="text-[11px] text-center text-slate-400">
-                💡 ทดลองใช้: <strong className="text-slate-700 font-mono">admin / admin123</strong>
-              </p>
-            </form>
-          )}
+          <form onSubmit={handleLoginSubmit} className="space-y-4">
+            <div>
+              <label className="block font-semibold text-slate-300 mb-1.5 text-xs">
+                รหัสผ่านสำหรับเข้าสู่ระบบ (PIN / Password)
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                  <KeyRound className="w-4 h-4" />
+                </div>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  placeholder={selectedRole === 'ceo' ? 'กรอกรหัสผ่าน CEO (6 หลัก)' : 'กรอกรหัสผ่าน Admin (6 หลัก)'}
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value.replace(/\s/g, ''));
+                    setErrorMsg('');
+                  }}
+                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl py-3 pl-10 pr-10 text-white font-bold font-mono tracking-widest focus:ring-2 focus:ring-[#6366F1] focus:border-transparent focus:outline-none transition-all placeholder-slate-500 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
 
+            <button
+              type="submit"
+              className="w-full py-3.5 bg-gradient-to-r from-[#a855f7] via-[#6366F1] to-[#00c6ff] hover:brightness-110 active:scale-98 text-white rounded-xl font-bold shadow-lg transition-all text-xs flex items-center justify-center gap-2 mt-4 cursor-pointer"
+            >
+              <KeyRound className="w-4 h-4" />
+              <span>เข้าสู่ระบบอย่างปลอดภัย</span>
+            </button>
+          </form>
         </div>
       </div>
     </div>

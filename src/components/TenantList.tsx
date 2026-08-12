@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Tenant, Contract, Room } from '../types/property';
-import { Users, Phone, FileCheck, Search, Plus, Trash2, Edit3, X, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Users, Phone, FileCheck, Search, Plus, Trash2, Edit3, X, AlertTriangle, ShieldCheck, FileText, Upload } from 'lucide-react';
 
 import { ChecklistModal } from './ChecklistModal';
 
@@ -11,6 +11,7 @@ interface TenantListProps {
   onAddTenant?: (tenant: Tenant) => void;
   onUpdateTenant?: (tenant: Tenant) => void;
   onDeleteTenant?: (tenantId: string) => void;
+  onUpdateContract?: (contract: Contract) => void;
 }
 
 export const TenantList: React.FC<TenantListProps> = ({
@@ -20,12 +21,62 @@ export const TenantList: React.FC<TenantListProps> = ({
   onAddTenant,
   onUpdateTenant,
   onDeleteTenant,
+  onUpdateContract,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingTenant, setEditingTenant] = useState<Tenant | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [checklistData, setChecklistData] = useState<{ tenant: Tenant; roomNo: string; type: 'check-in' | 'check-out' } | null>(null);
+  const [selectedContractTenant, setSelectedContractTenant] = useState<Tenant | null>(null);
+
+  const handleUploadContractImage = (e: React.ChangeEvent<HTMLInputElement>, contractId: string) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1000;
+          const MAX_HEIGHT = 1000;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
+          } else {
+            if (height > MAX_HEIGHT) {
+              width *= MAX_HEIGHT / height;
+              height = MAX_HEIGHT;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            const contract = contracts.find((c) => c.id === contractId);
+            if (contract && onUpdateContract) {
+              const updated = {
+                ...contract,
+                documentUrls: [...(contract.documentUrls || []), dataUrl],
+              };
+              onUpdateContract(updated);
+            }
+          }
+        };
+        if (typeof reader.result === 'string') {
+          img.src = reader.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   // Form State
   const [fullName, setFullName] = useState('');
@@ -109,10 +160,10 @@ export const TenantList: React.FC<TenantListProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm flex flex-wrap justify-between items-center gap-4">
+      <div className="bg-white p-5 rounded-2xl border border-slate-100/80 shadow-premium flex flex-wrap justify-between items-center gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#81A6C6]" />
+            <Users className="w-5 h-5 text-[#6366F1]" />
             <span>รายชื่อผู้เช่าและสัญญาเช่า (Tenants & Contracts)</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -129,14 +180,14 @@ export const TenantList: React.FC<TenantListProps> = ({
               placeholder="ค้นหาชื่อผู้เช่า, เบอร์โทร, ห้อง..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-[#D2C4B4]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#81A6C6]"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-[#D2C4B4]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6366F1]"
             />
           </div>
 
           {/* Add Button */}
           <button
             onClick={openAddModal}
-            className="flex items-center gap-2 bg-[#81A6C6] hover:bg-[#688FA3] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-95 whitespace-nowrap"
+            className="flex items-center gap-2 bg-[#6366F1] hover:bg-[#688FA3] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-95 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>เพิ่มผู้เช่าใหม่</span>
@@ -156,7 +207,7 @@ export const TenantList: React.FC<TenantListProps> = ({
             >
               <div className="flex justify-between items-start">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-[#AACDDC]/30 text-[#385878] font-bold flex items-center justify-center text-base border border-[#81A6C6]/30">
+                  <div className="w-11 h-11 rounded-full bg-[#00c6ff]/30 text-[#4338CA] font-bold flex items-center justify-center text-base border border-[#6366F1]/30">
                     {tenant.fullName.slice(0, 2)}
                   </div>
                   <div>
@@ -178,7 +229,7 @@ export const TenantList: React.FC<TenantListProps> = ({
               <div className="bg-slate-50 p-3 rounded-xl space-y-1.5 text-xs text-slate-600 border border-slate-100">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">เบอร์โทรศัพท์:</span>
-                  <a href={`tel:${tenant.phoneNumber}`} className="font-mono font-bold text-[#537999] hover:underline flex items-center gap-1">
+                  <a href={`tel:${tenant.phoneNumber}`} className="font-mono font-bold text-[#6366F1] hover:underline flex items-center gap-1">
                     <Phone className="w-3 h-3" />
                     {tenant.phoneNumber}
                   </a>
@@ -194,10 +245,14 @@ export const TenantList: React.FC<TenantListProps> = ({
 
               {/* Action Buttons & Contract Status */}
               <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
-                <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
-                  <FileCheck className="w-4 h-4 text-emerald-600" />
-                  <span>สัญญาเช่าสมบูรณ์ (1 ปี)</span>
-                </div>
+                <button
+                  onClick={() => setSelectedContractTenant(tenant)}
+                  className="flex items-center gap-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-lg text-[10px] transition-all"
+                  title="ดูรายละเอียดสัญญาและอัปโหลดรูป"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>ดูสัญญาเช่า</span>
+                </button>
 
                 {/* Edit, Checklist & Delete Action Buttons */}
                 <div className="flex items-center gap-1">
@@ -235,7 +290,7 @@ export const TenantList: React.FC<TenantListProps> = ({
           <p className="text-sm font-semibold text-slate-500">ไม่พบข้อมูลผู้เช่าที่ค้นหา</p>
           <button
             onClick={openAddModal}
-            className="text-xs text-[#537999] hover:underline font-bold"
+            className="text-xs text-[#6366F1] hover:underline font-bold"
           >
             + คลิกที่นี่เพื่อเพิ่มผู้เช่ารายใหม่
           </button>
@@ -248,7 +303,7 @@ export const TenantList: React.FC<TenantListProps> = ({
           <div className="bg-white max-w-lg w-full rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200">
             <div className="bg-slate-900 text-white p-5 flex justify-between items-center">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#81A6C6]" />
+                <Users className="w-5 h-5 text-[#6366F1]" />
                 <h3 className="text-base font-bold">
                   {editingTenant ? 'แก้ไขข้อมูลผู้เช่า' : 'เพิ่มผู้เช่ารายใหม่'}
                 </h3>
@@ -273,7 +328,7 @@ export const TenantList: React.FC<TenantListProps> = ({
                     placeholder="เช่น คุณสมชาย ดีมาก"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#81A6C6] focus:outline-none"
+                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#6366F1] focus:outline-none"
                   />
                 </div>
 
@@ -284,7 +339,7 @@ export const TenantList: React.FC<TenantListProps> = ({
                   <select
                     value={currentRoomId}
                     onChange={(e) => setCurrentRoomId(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-bold font-mono text-slate-800 focus:ring-2 focus:ring-[#81A6C6] focus:outline-none"
+                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-bold font-mono text-slate-800 focus:ring-2 focus:ring-[#6366F1] focus:outline-none"
                   >
                     {rooms.length > 0 ? (
                       rooms.map((r) => (
@@ -319,7 +374,7 @@ export const TenantList: React.FC<TenantListProps> = ({
                     placeholder="เช่น 081-234-5678"
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#81A6C6] focus:outline-none"
+                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#6366F1] focus:outline-none"
                   />
                 </div>
 
@@ -332,7 +387,7 @@ export const TenantList: React.FC<TenantListProps> = ({
                     placeholder="1100200300401"
                     value={idCardNumber}
                     onChange={(e) => setIdCardNumber(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#81A6C6] focus:outline-none"
+                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#6366F1] focus:outline-none"
                   />
                 </div>
               </div>
@@ -340,7 +395,7 @@ export const TenantList: React.FC<TenantListProps> = ({
               {/* Emergency Contact Section */}
               <div className="pt-3 border-t border-slate-200">
                 <h4 className="font-bold text-slate-800 text-xs mb-3 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#81A6C6]" />
+                  <ShieldCheck className="w-4 h-4 text-[#6366F1]" />
                   <span>ข้อมูลบุคคลติดต่อฉุกเฉิน</span>
                 </h4>
 
@@ -391,7 +446,7 @@ export const TenantList: React.FC<TenantListProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#81A6C6] hover:bg-[#688FA3] text-white rounded-xl text-xs font-bold shadow-sm transition-all"
+                  className="px-5 py-2 bg-[#6366F1] hover:bg-[#688FA3] text-white rounded-xl text-xs font-bold shadow-sm transition-all"
                 >
                   {editingTenant ? 'บันทึกการแก้ไข' : 'ยืนยันเพิ่มผู้เช่า'}
                 </button>
@@ -441,6 +496,104 @@ export const TenantList: React.FC<TenantListProps> = ({
           onClose={() => setChecklistData(null)}
         />
       )}
+
+      {/* Contract Detail & Upload Modal */}
+      {selectedContractTenant && (() => {
+        const contract = contracts.find((c) => c.tenantId === selectedContractTenant.id);
+        const roomNo = selectedContractTenant.currentRoomId ? selectedContractTenant.currentRoomId.replace('room-', '') : 'ไม่มี';
+
+        return (
+          <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="bg-white max-w-lg w-full rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200 text-xs">
+              <div className="bg-slate-900 text-white p-5 flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-[#6366F1]" />
+                  <h3 className="text-base font-bold">รายละเอียดสัญญาเช่า - ห้อง {roomNo}</h3>
+                </div>
+                <button
+                  onClick={() => setSelectedContractTenant(null)}
+                  className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                <div className="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <div>
+                    <span className="text-slate-400 block">ผู้เช่า (Tenant):</span>
+                    <strong className="text-slate-800 text-sm">{selectedContractTenant.fullName}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-400 block">เบอร์โทร:</span>
+                    <strong className="text-slate-800">{selectedContractTenant.phoneNumber}</strong>
+                  </div>
+                  <div className="border-t border-slate-200 pt-2 mt-2">
+                    <span className="text-slate-400 block">วันเริ่มสัญญา:</span>
+                    <strong className="text-slate-800">{contract ? contract.startDate : '-'}</strong>
+                  </div>
+                  <div className="border-t border-slate-200 pt-2 mt-2">
+                    <span className="text-slate-400 block">วันสิ้นสุดสัญญา:</span>
+                    <strong className="text-[#4338CA] font-bold">{contract ? contract.endDate : '-'}</strong>
+                  </div>
+                  <div className="border-t border-slate-200 pt-2 mt-2 col-span-2 flex justify-between">
+                    <div>
+                      <span className="text-slate-400 block">ราคาค่าเช่า:</span>
+                      <strong className="text-slate-800 text-sm font-mono">฿{contract ? contract.monthlyRent.toLocaleString() : '-'}</strong>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 block">เงินประกันห้องพัก:</span>
+                      <strong className="text-slate-800 text-sm font-mono">฿{contract ? contract.securityDeposit.toLocaleString() : '-'}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Uploaded Contract Document Photos */}
+                <div className="space-y-2">
+                  <h4 className="font-bold text-slate-700 flex items-center justify-between">
+                    <span>รูปภาพเอกสารสัญญาเช่า</span>
+                    {contract && (
+                      <label className="flex items-center gap-1 bg-[#6366F1] hover:bg-[#688FA3] text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer transition-colors">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>อัปโหลดรูปสัญญา</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => handleUploadContractImage(e, contract.id)}
+                          className="hidden"
+                        />
+                      </label>
+                    )}
+                  </h4>
+
+                  {contract?.documentUrls && contract.documentUrls.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1 bg-slate-50 rounded-xl border border-slate-200">
+                      {contract.documentUrls.map((url, i) => (
+                        <div key={i} className="relative rounded-lg overflow-hidden border border-slate-300 shadow-sm bg-white">
+                          <img src={url} alt={`contract-${i}`} className="w-full h-24 object-cover" />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="border border-dashed border-slate-300 p-8 text-center rounded-xl text-slate-400 italic">
+                      ยังไม่มีการอัปโหลดรูปภาพสัญญาเช่าในระบบ
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button
+                  onClick={() => setSelectedContractTenant(null)}
+                  className="px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold font-sans"
+                >
+                  ปิดรายละเอียด
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };

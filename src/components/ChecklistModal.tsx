@@ -28,7 +28,7 @@ export const ChecklistModal: React.FC<ChecklistModalProps> = ({ tenant, roomNumb
       <div className="bg-white max-w-md w-full rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-150">
         <div className="bg-slate-900 text-white p-5 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <ClipboardCheck className="w-5 h-5 text-[#81A6C6]" />
+            <ClipboardCheck className="w-5 h-5 text-[#6366F1]" />
             <h3 className="text-base font-bold">
               {type === 'check-in' ? 'Check-in (การย้ายเข้าพัก)' : 'Check-out (การย้ายออก)'} - ห้อง {roomNumber}
             </h3>
@@ -66,7 +66,7 @@ export const ChecklistModal: React.FC<ChecklistModalProps> = ({ tenant, roomNumb
           </div>
 
           <div className="pt-4 flex justify-end gap-2 border-t border-slate-100">
-            <button onClick={onClose} className="px-4 py-2 bg-[#81A6C6] hover:bg-[#688FA3] text-white font-bold rounded-xl shadow-sm">
+            <button onClick={onClose} className="px-4 py-2 bg-[#6366F1] hover:bg-[#688FA3] text-white font-bold rounded-xl shadow-sm">
               เสร็จสิ้นการตรวจสอบ
             </button>
           </div>

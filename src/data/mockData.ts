@@ -1,4 +1,4 @@
-import { Property, Room, Tenant, Contract, MeterReading, Invoice, MaintenanceTicket, UserProfile } from '../types/property';
+import { Property, Room, Tenant, Contract, MeterReading, Invoice, MaintenanceTicket, UserProfile, Transaction } from '../types/property';
 
 export const mockCurrentUser: UserProfile = {
   uid: 'usr-owner-001',
@@ -480,4 +480,64 @@ export const mockMaintenanceTickets: MaintenanceTicket[] = [
     createdAt: '2026-07-10',
     resolvedAt: '2026-07-11',
   },
+];
+
+export const mockTransactions: Transaction[] = [
+  {
+    id: 'tx-001',
+    propertyId: 'prop-001',
+    date: '2026-07-01',
+    type: 'expense',
+    category: 'ค่าไฟฟ้า (หลวง)',
+    amount: 8200,
+    description: 'ชำระค่าไฟฟ้าตึกหลวงประจำอาคาร A',
+  },
+  {
+    id: 'tx-002',
+    propertyId: 'prop-001',
+    date: '2026-07-02',
+    type: 'expense',
+    category: 'ค่าน้ำประปา (หลวง)',
+    amount: 1400,
+    description: 'ชำระค่าน้ำประปาประจำอาคาร A',
+  },
+  {
+    id: 'tx-003',
+    propertyId: 'prop-001',
+    date: '2026-07-05',
+    type: 'income',
+    category: 'เงินประกันแรกเข้า',
+    amount: 10000,
+    description: 'ค่ามัดจำสัญญาเช่าห้อง 103 (คุณอมร)',
+    roomId: '103',
+  },
+  {
+    id: 'tx-004',
+    propertyId: 'prop-001',
+    date: '2026-07-10',
+    type: 'expense',
+    category: 'ค่าบำรุงรักษา/ค่าซ่อมแซม',
+    amount: 600,
+    description: 'ค่าบริการล้างแอร์ห้อง 104 โดยช่างภายนอก',
+    roomId: '104',
+  },
+  {
+    id: 'tx-005',
+    propertyId: 'prop-001',
+    date: '2026-07-15',
+    type: 'expense',
+    category: 'ค่าจ้างพนักงาน/แม่บ้าน',
+    amount: 7500,
+    description: 'จ่ายเงินเดือนแม่บ้านดูแลหอพักครึ่งเดือนแรก',
+  },
+  {
+    id: 'tx-006',
+    propertyId: 'prop-001',
+    date: '2026-07-21',
+    type: 'income',
+    category: 'ค่าเช่าและสาธารณูปโภค',
+    amount: 7122,
+    description: 'รับชำระบิล INV-202607-102 (คุณชนิกา ศรีอรุณ)',
+    roomId: '102',
+  }
 ];

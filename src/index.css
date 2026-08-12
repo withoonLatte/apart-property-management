@@ -3,61 +3,100 @@
 @tailwind utilities;
 
 :root {
-  --color-steel: #81A6C6;
-  --color-skysoft: #AACDDC;
-  --color-cream: #F3E3D0;
-  --color-sand: #D2C4B4;
+  --color-brand-start: #a855f7; /* Violet/Purple */
+  --color-brand-end: #00c6ff;   /* Bright Sky Blue/Cyan */
+  --color-mint-start: #82E47B;  /* Mint/Green */
+  --color-mint-end: #04C4D9;   /* Teal/Cyan */
+  
+  --color-steel: #6366F1;
+  --color-skysoft: #00c6ff;
+  --color-cream: #F5F3FF;
+  --color-sand: #E0F2FE;
 }
 
 body {
-  background-color: #F7FAFC;
+  background-color: #F8FAFC;
   color: #1E293B;
 }
 
 /* Custom Card & Glassmorphism Styles using User Theme Colors */
 .bg-theme-cream {
-  background-color: #F3E3D0;
+  background-color: #F5F3FF;
 }
 
 .bg-theme-sand {
-  background-color: #D2C4B4;
+  background-color: #E0F2FE;
 }
 
 .bg-theme-sky {
-  background-color: #AACDDC;
+  background-color: #00c6ff;
 }
 
 .bg-theme-steel {
-  background-color: #81A6C6;
+  background-color: #6366F1;
 }
 
 .border-theme-sand {
-  border-color: #D2C4B4;
+  border-color: #E0F2FE;
 }
 
 .border-theme-sky {
-  border-color: #AACDDC;
+  border-color: #00c6ff;
 }
 
 .border-theme-steel {
-  border-color: #81A6C6;
+  border-color: #6366F1;
 }
 
 .text-theme-steel {
-  color: #537999;
+  color: #6366F1;
 }
 
 .text-theme-darksteel {
-  color: #2D4861;
+  color: #4F46E5;
 }
 
-/* Modern Gradient Banner */
+/* Modern Gradient Banner & Shadow Glows based on Spheres */
 .brand-gradient {
-  background: linear-gradient(135deg, #4A7093 0%, #81A6C6 50%, #AACDDC 100%);
+  background: linear-gradient(135deg, var(--color-brand-start) 0%, #6366F1 50%, var(--color-brand-end) 100%);
+}
+
+.brand-gradient-hover:hover {
+  background: linear-gradient(135deg, var(--color-brand-end) 0%, #6366F1 50%, var(--color-brand-start) 100%);
+}
+
+.mint-gradient {
+  background: linear-gradient(135deg, var(--color-mint-start) 0%, var(--color-mint-end) 100%);
 }
 
 .card-accent-gradient {
-  background: linear-gradient(135deg, #F9F5F0 0%, #F3E3D0 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 100%);
+}
+
+/* Premium Shadows with dynamic glows */
+.shadow-premium {
+  box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.12), 0 8px 16px -6px rgba(0, 198, 255, 0.12);
+}
+
+.shadow-premium-lg {
+  box-shadow: 0 20px 40px -15px rgba(168, 85, 247, 0.2), 0 15px 30px -10px rgba(0, 198, 255, 0.2);
+}
+
+.shadow-glow-mint {
+  box-shadow: 0 10px 20px -5px rgba(130, 228, 123, 0.25), 0 8px 16px -6px rgba(4, 196, 217, 0.25);
+}
+
+.shadow-glow-brand {
+  box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.3), 0 8px 16px -6px rgba(0, 198, 255, 0.3);
+}
+
+.hover-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px rgba(168, 85, 247, 0.25), 0 10px 20px -10px rgba(0, 198, 255, 0.25);
 }
 
 /* Print & PDF Layout Optimizations (Fits 1 Single A4 Page Perfectly) */
@@ -71,38 +110,30 @@ body {
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 11px !important;
-    height: 100% !important;
-    overflow: hidden !important;
   }
 
-  /* Hide background navigation & modal backdrops */
-  header, nav, sidebar, aside, footer, .print\:hidden, .backdrop-blur-sm {
-    display: none !important;
+  /* Standard Visibility print strategy */
+  body * {
+    visibility: hidden !important;
   }
 
-  /* Reset fixed modal overlays for print */
-  .fixed {
-    position: static !important;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-    display: block !important;
-    height: auto !important;
+  /* Make only the print-container and its children visible */
+  .print-container, .print-container * {
+    visibility: visible !important;
   }
 
-  /* Compact padding & spacing for 1 single page fit */
-  .max-w-2xl, .max-w-xl, .max-w-lg, .max-w-md {
-    max-width: 100% !important;
+  .print-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
     width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
     border: none !important;
     box-shadow: none !important;
-    border-radius: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
   }
 
+  /* Compact spacing for 1 single A4 page fit */
   .p-8, .p-6, .p-5 {
     padding: 8px !important;
   }
@@ -115,19 +146,9 @@ body {
     margin-top: 6px !important;
   }
 
-  .max-h-\[85vh\] {
-    max-height: none !important;
-    overflow: visible !important;
-  }
-
   table td, table th {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
-  }
-
-  .w-20.h-20 {
-    width: 56px !important;
-    height: 56px !important;
   }
 
   tr, table, .avoid-break {
@@ -137,7 +158,7 @@ body {
 }
 
 .sky-gradient-card {
-  background: linear-gradient(135deg, #EAF3F7 0%, #AACDDC 100%);
+  background: linear-gradient(135deg, #EAF3F7 0%, #00c6ff 100%);
 }
 
 /* Custom Scrollbar */
@@ -156,5 +177,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #81A6C6;
+  background: #6366F1;
 }

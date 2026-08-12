@@ -36,6 +36,9 @@ export interface Property {
     accountName: string;
   };
   utilityRates: UtilityRates;
+  logoUrl?: string;
+  ceoPassword?: string;
+  adminPassword?: string;
   createdAt: Date | string;
 }
 
@@ -159,4 +162,15 @@ export interface MaintenanceTicket {
   chargedTo: 'owner' | 'tenant' | 'shared';
   createdAt: Date | string;
   resolvedAt?: Date | string;
+}
+
+export interface Transaction {
+  id: string;
+  propertyId: string;
+  date: string;
+  type: 'income' | 'expense';
+  category: string;
+  amount: number;
+  description: string;
+  roomId?: string;
 }

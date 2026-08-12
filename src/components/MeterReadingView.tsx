@@ -63,10 +63,10 @@ export const MeterReadingView: React.FC<MeterReadingViewProps> = ({
     <div className="space-y-6">
       
       {/* Header Banner */}
-      <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm flex flex-wrap justify-between items-center gap-4">
+      <div className="bg-white p-5 rounded-2xl border border-slate-100/80 shadow-premium flex flex-wrap justify-between items-center gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-800 flex items-center gap-2">
-            <Gauge className="w-5 h-5 text-[#81A6C6]" />
+            <Gauge className="w-5 h-5 text-[#6366F1]" />
             <span>ระบบบันทึกมิเตอร์ค่าน้ำ-ไฟประจำเดือน</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -81,7 +81,7 @@ export const MeterReadingView: React.FC<MeterReadingViewProps> = ({
             <select
               value={selectedRoomNumber}
               onChange={(e) => setSelectedRoomNumber(e.target.value)}
-              className="text-sm font-bold bg-[#F3E3D0]/60 border border-[#D2C4B4] rounded-xl px-3 py-2 text-[#4A3D2C] focus:outline-none focus:ring-2 focus:ring-[#81A6C6]"
+              className="text-sm font-bold bg-[#F3E3D0]/60 border border-[#D2C4B4] rounded-xl px-3 py-2 text-[#4A3D2C] focus:outline-none focus:ring-2 focus:ring-[#6366F1]"
             >
               {rooms.map((room) => (
                 <option key={room.id} value={room.roomNumber}>
@@ -122,10 +122,10 @@ export const MeterReadingView: React.FC<MeterReadingViewProps> = ({
 
         {/* Right Column: Meter Reading History */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="bg-white p-5 rounded-2xl border border-[#D2C4B4]/50 shadow-sm">
+          <div className="bg-white p-5 rounded-2xl border border-slate-100/80 shadow-premium">
             <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
               <h3 className="font-bold text-slate-800 text-base flex items-center gap-2">
-                <History className="w-4 h-4 text-[#81A6C6]" />
+                <History className="w-4 h-4 text-[#6366F1]" />
                 <span>ประวัติการจดมิเตอร์ย้อนหลัง</span>
               </h3>
               <span className="text-xs text-slate-400 font-mono">
@@ -152,7 +152,7 @@ export const MeterReadingView: React.FC<MeterReadingViewProps> = ({
                           <span className="font-bold font-mono text-slate-900 text-sm">
                             ห้อง {reading.roomId.replace('room-', '')}
                           </span>
-                          <span className="text-[10px] bg-[#AACDDC]/30 text-[#2C4A63] font-semibold px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] bg-[#00c6ff]/30 text-[#2C4A63] font-semibold px-2 py-0.5 rounded-full">
                             {reading.monthYear}
                           </span>
                         </div>

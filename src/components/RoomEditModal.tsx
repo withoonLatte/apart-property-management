@@ -5,10 +5,11 @@ import { Home, X, Plus, Trash2, CheckCircle2, Edit3, PackagePlus } from 'lucide-
 interface RoomEditModalProps {
   room: Room;
   onSave: (updatedRoom: Room) => void;
+  onDeleteRoom?: (roomId: string) => void;
   onClose: () => void;
 }
 
-export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onClose }) => {
+export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onDeleteRoom, onClose }) => {
   const [status, setStatus] = useState<RoomStatus>(room.status);
   const [baseRentPrice, setBaseRentPrice] = useState(room.baseRentPrice);
   const [inventory, setInventory] = useState<RoomInventoryItem[]>(room.inventory || []);
@@ -60,7 +61,7 @@ export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onCl
         {/* Header */}
         <div className="bg-slate-900 text-white p-5 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <Home className="w-5 h-5 text-[#81A6C6]" />
+            <Home className="w-5 h-5 text-[#6366F1]" />
             <h3 className="text-base font-bold">แก้ไขข้อมูลห้องพัก {room.roomNumber}</h3>
           </div>
           <button
@@ -80,7 +81,7 @@ export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onCl
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as RoomStatus)}
-                className="w-full border border-slate-300 rounded-xl p-2.5 font-bold text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
+                className="w-full border border-slate-300 rounded-xl p-2.5 font-bold text-slate-800 focus:ring-2 focus:ring-[#6366F1]"
               >
                 <option value="vacant">🟢 ว่างพร้อมเช่า (Vacant)</option>
                 <option value="occupied">🔵 มีผู้เช่าอยู่ (Occupied)</option>
@@ -96,7 +97,7 @@ export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onCl
                 required
                 value={baseRentPrice}
                 onChange={(e) => setBaseRentPrice(Number(e.target.value))}
-                className="w-full border border-slate-300 rounded-xl p-2.5 font-mono font-bold text-slate-800 focus:ring-2 focus:ring-[#81A6C6]"
+                className="w-full border border-slate-300 rounded-xl p-2.5 font-mono font-bold text-slate-800 focus:ring-2 focus:ring-[#6366F1]"
               />
             </div>
           </div>
@@ -105,7 +106,7 @@ export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onCl
           <div className="pt-3 border-t border-slate-200 space-y-3">
             <h4 className="font-bold text-slate-800 text-xs flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <PackagePlus className="w-4 h-4 text-[#81A6C6]" />
+                <PackagePlus className="w-4 h-4 text-[#6366F1]" />
                 <span>รายการเฟอร์นิเจอร์ & เครื่องใช้ไฟฟ้า ({inventory.length} รายการ)</span>
               </span>
             </h4>
@@ -198,6 +199,20 @@ export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onCl
 
           {/* Footer Submit */}
           <div className="pt-4 flex justify-end gap-2 border-t border-slate-100">
+            {onDeleteRoom && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(`คุณต้องการลบห้องพัก ${room.roomNumber} ใช่หรือไม่? ข้อมูลประวัติและผู้เช่าของห้องนี้อาจจะสูญหาย`)) {
+                    onDeleteRoom(room.id);
+                    onClose();
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold mr-auto transition-colors"
+              >
+                ลบห้องพักนี้
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -207,7 +222,7 @@ export const RoomEditModal: React.FC<RoomEditModalProps> = ({ room, onSave, onCl
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#81A6C6] hover:bg-[#688FA3] text-white font-bold rounded-xl shadow-sm"
+              className="px-5 py-2 bg-[#6366F1] hover:bg-[#688FA3] text-white font-bold rounded-xl shadow-sm"
             >
               บันทึกการแก้ไข
             </button>
