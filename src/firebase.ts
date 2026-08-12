@@ -1,8 +1,8 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 
-const apiKey = import.meta.env.VITE_FIREBASE_API_KEY;
-const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID;
+const apiKey = import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAliZspiB0_YyqijIykuGucY4c7_zfHGIw";
+const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID || "apartment-70e55";
 
 const isConfigured = !!(apiKey && projectId);
 
@@ -13,11 +13,11 @@ if (isConfigured) {
   try {
     const firebaseConfig = {
       apiKey: apiKey,
-      authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+      authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "apartment-70e55.firebaseapp.com",
       projectId: projectId,
-      storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-      messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-      appId: import.meta.env.VITE_FIREBASE_APP_ID,
+      storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "apartment-70e55.firebasestorage.app",
+      messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "177528159893",
+      appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:177528159893:web:e2b3da563cc076c076a59c",
     };
     
     firebaseAppInstance = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
@@ -28,7 +28,7 @@ if (isConfigured) {
   }
 } else {
   console.warn(
-    "Firebase config keys (VITE_FIREBASE_API_KEY / VITE_FIREBASE_PROJECT_ID) are missing.\n" +
+    "Firebase config keys are missing.\n" +
     "Running in Local Storage fallback mode."
   );
 }
